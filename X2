@@ -1,0 +1,59 @@
+package me.townymc.manager;
+
+import me.townymc.util.ChunkKey;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public final class ClaimManager {
+
+    private final Map<Long, UUID> claims = new HashMap<>();
+
+    public boolean isClaimed(int chunkX, int chunkZ) {
+        return claims.containsKey(ChunkKey.of(chunkX, chunkZ));
+    }
+
+    public UUID getOwner(int chunkX, int chunkZ) {
+        return claims.get(ChunkKey.of(chunkX, chunkZ));
+    }
+
+    public boolean claim(UUID townId, int chunkX, int chunkZ) {
+
+        long key = ChunkKey.of(chunkX, chunkZ);
+
+        if (claims.containsKey(key)) {
+            return false;
+        }
+
+        claims.put(key, townId);
+
+        return true;
+    }
+
+    public boolean unclaim(int chunkX, int chunkZ) {
+
+        long key = ChunkKey.of(chunkX, chunkZ);
+
+        if (!claims.containsKey(key)) {
+            return false;
+        }
+
+        claims.remove(key);
+
+        return true;
+    }
+
+    public void clear() {
+        claims.clear();
+    }
+
+    public int size() {
+        return claims.size();
+    }
+
+    public Map<Long, UUID> getClaims() {
+        return claims;
+    }
+
+}
