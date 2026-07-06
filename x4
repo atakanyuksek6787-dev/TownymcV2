@@ -1,0 +1,68 @@
+package me.townymc.manager;
+
+import me.townymc.model.Town;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public final class TownManager {
+
+    private final Map<UUID, Town> towns = new HashMap<>();
+    private final Map<String, UUID> names = new HashMap<>();
+
+    public boolean exists(String name) {
+        return names.containsKey(name.toLowerCase());
+    }
+
+    public Town getTown(UUID id) {
+        return towns.get(id);
+    }
+
+    public Town getTown(String name) {
+
+        UUID id = names.get(name.toLowerCase());
+
+        if (id == null) {
+            return null;
+        }
+
+        return towns.get(id);
+    }
+
+    public Town createTown(String name, UUID mayor) {
+
+        if (exists(name)) {
+            return null;
+        }
+
+        Town town = new Town(UUID.randomUUID(), name, mayor);
+
+        towns.put(town.getId(), town);
+        names.put(name.toLowerCase(), town.getId());
+
+        return town;
+    }
+
+    public boolean deleteTown(UUID id) {
+
+        Town town = towns.remove(id);
+
+        if (town == null) {
+            return false;
+        }
+
+        names.remove(town.getName().toLowerCase());
+
+        return true;
+    }
+
+    public Collection<Town> getTowns() {
+        return towns.values();
+    }
+
+    public int size() {
+        return towns.size();
+    }
+}
