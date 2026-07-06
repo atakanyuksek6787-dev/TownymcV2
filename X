@@ -1,0 +1,42 @@
+package me.townymc;
+
+import me.townymc.manager.ClaimManager;
+import net.fabricmc.api.ModInitializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public final class TownyMod implements ModInitializer {
+
+    public static final String MOD_ID = "townymc";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    private static TownyMod instance;
+
+    private ClaimManager claimManager;
+
+    public static TownyMod getInstance() {
+        return instance;
+    }
+
+    public ClaimManager getClaimManager() {
+        return claimManager;
+    }
+
+    @Override
+    public void onInitialize() {
+
+        instance = this;
+
+        LOGGER.info("======================================");
+        LOGGER.info("Loading TownyMC...");
+        LOGGER.info("Fabric Environment Detected");
+        LOGGER.info("Initializing Managers...");
+
+        claimManager = new ClaimManager();
+
+        LOGGER.info("ClaimManager Loaded");
+
+        LOGGER.info("TownyMC Loaded Successfully");
+        LOGGER.info("======================================");
+    }
+}
