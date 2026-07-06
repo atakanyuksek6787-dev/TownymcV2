@@ -1,0 +1,67 @@
+package me.townymc.model;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+public final class Town {
+
+    private final UUID id;
+    private String name;
+    private UUID mayor;
+    private final Set<UUID> members;
+    private final Set<Long> claims;
+
+    public Town(UUID id, String name, UUID mayor) {
+        this.id = id;
+        this.name = name;
+        this.mayor = mayor;
+        this.members = new HashSet<>();
+        this.claims = new HashSet<>();
+        this.members.add(mayor);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public UUID getMayor() {
+        return mayor;
+    }
+
+    public void setMayor(UUID mayor) {
+        this.mayor = mayor;
+    }
+
+    public Set<UUID> getMembers() {
+        return members;
+    }
+
+    public Set<Long> getClaims() {
+        return claims;
+    }
+
+    public boolean addMember(UUID uuid) {
+        return members.add(uuid);
+    }
+
+    public boolean removeMember(UUID uuid) {
+        return members.remove(uuid);
+    }
+
+    public boolean addClaim(long key) {
+        return claims.add(key);
+    }
+
+    public boolean removeClaim(long key) {
+        return claims.remove(key);
+    }
+}
